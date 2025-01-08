@@ -40,14 +40,14 @@ defmodule OpenApiSpex.Cast.AnyOf do
   end
 
   defp cast_any_of(
-         %{schema: %{anyOf: [nested_schema | remaining]} = schema} = ctx,
+         %{schema: %{anyOf: [nested_schema | remaining]}} = ctx,
          failed_schemas,
          acc
        ) do
     nested_schema = OpenApiSpex.resolve_schema(nested_schema, ctx.schemas)
 
     cast_any_of(
-      %{ctx | schema: %{schema | anyOf: [nested_schema | remaining]}},
+      %{ctx | schema: %{anyOf: [nested_schema | remaining]}},
       failed_schemas,
       acc
     )

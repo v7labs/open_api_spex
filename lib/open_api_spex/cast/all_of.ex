@@ -29,9 +29,9 @@ defmodule OpenApiSpex.Cast.AllOf do
     end
   end
 
-  defp cast_all_of(%{schema: %{allOf: [nested_schema | remaining]} = schema} = ctx, result) do
+  defp cast_all_of(%{schema: %{allOf: [nested_schema | remaining]}} = ctx, result) do
     nested_schema = OpenApiSpex.resolve_schema(nested_schema, ctx.schemas)
-    cast_all_of(%{ctx | schema: %{schema | allOf: [nested_schema | remaining]}}, result)
+    cast_all_of(%{ctx | schema: %{allOf: [nested_schema | remaining]}}, result)
   end
 
   defp cast_all_of(%{schema: %{allOf: [], "x-struct": module}, errors: []} = ctx, acc)
